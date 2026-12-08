@@ -1,0 +1,21 @@
+# Site Alert Tool - Add your sites here
+# Each site needs: name, url, and optional alert channels
+
+sites:
+  - name: "My Website"
+    url: "https://example.com"
+    alert_channels:
+      email: "user@example.com"
+      webhook: "https://hooks.slack.com/services/YOUR/WEBHOOK"
+
+  - name: "API Health Check"
+    url: "https://api.example.com/health"
+    alert_channels:
+      email: "team@example.com"
+      webhook: "https://hooks.discord.com/api/webhooks/YOUR/WEBHOOK"
+
+# Alert settings
+alerts:
+  frequency: "2m"  # Check every 2 minutes
+  timeout: "10s" # Request timeout
+  retries: 2

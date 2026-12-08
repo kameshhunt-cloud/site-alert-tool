@@ -2,17 +2,10 @@
 # Each site needs: name, url, and optional alert channels
 
 sites:
-  - name: "Production Site"
-    url: "https://yoursite.com"
+  - name: "Logus"
+    url: "https://logusims.com/"
     alert_channels:
-      email: "you@domain.com"
-      webhook: "https://hooks.slack.com/services/YOUR/WEBHOOK"
-
-  - name: "Staging Site"
-    url: "https://staging.yoursite.com"
-    alert_channels:
-      email: "team@domain.com"
-      webhook: "https://hooks.discord.com/api/webhooks/YOUR/WEBHOOK"
+      email: "kamesh.infand@logusims.com"
 
 # Alert settings
 alerts:

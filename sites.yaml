@@ -2,16 +2,16 @@
 # Each site needs: name, url, and optional alert channels
 
 sites:
-  - name: "My Website"
-    url: "https://example.com"
+  - name: "Production Site"
+    url: "https://yoursite.com"
     alert_channels:
-      email: "user@example.com"
+      email: "you@domain.com"
       webhook: "https://hooks.slack.com/services/YOUR/WEBHOOK"
 
-  - name: "API Health Check"
-    url: "https://api.example.com/health"
+  - name: "Staging Site"
+    url: "https://staging.yoursite.com"
     alert_channels:
-      email: "team@example.com"
+      email: "team@domain.com"
       webhook: "https://hooks.discord.com/api/webhooks/YOUR/WEBHOOK"
 
 # Alert settings

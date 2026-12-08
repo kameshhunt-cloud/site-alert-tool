@@ -1,4 +1,5 @@
 name: Site Monitor
+# GitHub Actions workflow for site monitoring
 
 on:
   schedule:

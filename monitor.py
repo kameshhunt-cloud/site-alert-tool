@@ -9,6 +9,7 @@ from datetime import datetime
 from urllib.parse import urlparse
 from typing import Dict, Any, Optional
 from alert import send_alert
+import os
 
 def load_config(config_path: str = "sites.yaml") -> Dict[str, Any]:
     """Load sites configuration"""
@@ -108,6 +109,14 @@ def check_all_sites(config: Dict[str, Any]) -> list:
 
 def send_alerts(results: list, config: Dict[str, Any]) -> None:
     """Send alerts for down sites"""
+    # Get SMTP config from environment variables
+    smtp_config = {
+        "host": os.environ.get("SMTP_HOST", "smtp.gmail.com"),
+        "port": int(os.environ.get("SMTP_PORT", "587")),
+        "username": os.environ.get("EMAIL_USER", ""),
+        "password": os.environ.get("EMAIL_PASS", "")
+    }
+
     for result in results:
         if result['status'] == 'down':
             site_info = next((s for s in config.get('sites', []) if s['name'] == result['name']), None)
@@ -128,7 +137,7 @@ Reason: {result['reason']}
 Time: {result['timestamp']}
 """
                 }
-                send_alert('email', email_payload)
+                send_alert('email', email_payload, smtp_config)
 
             # Webhook alert
             if 'webhook' in channels:
